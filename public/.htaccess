@@ -1,0 +1,25 @@
+# MIME-типы для сборки Vite (фикс «белой страницы» на Apache-хостингах)
+<IfModule mod_mime.c>
+  AddType text/css .css
+  AddType application/javascript .js .mjs
+  AddType application/json .json
+  AddType image/svg+xml .svg .svgz
+  AddType image/webp .webp
+  AddType image/avif .avif
+  AddType font/woff2 .woff2
+</IfModule>
+
+# Сжатие
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Главная страница
+DirectoryIndex index.html
+
+# Отключаем кэш index.html (чтобы обновления прилетали сразу)
+<IfModule mod_headers.c>
+  <Files "index.html">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </Files>
+</IfModule>
